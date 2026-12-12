@@ -13,14 +13,16 @@
     document.body.appendChild(input);
 
     function sendKey(key, code) {
-        const target = document.activeElement || document;
-        target.dispatchEvent(new KeyboardEvent("keydown", {
-            key, code, bubbles: true, cancelable: true
-        }));
-        target.dispatchEvent(new KeyboardEvent("keyup", {
-            key, code, bubbles: true, cancelable: true
-        }));
-    }
+    const target = document.body;
+
+    target.dispatchEvent(new KeyboardEvent("keydown", {
+        key, code, bubbles: true, cancelable: true
+    }));
+
+    target.dispatchEvent(new KeyboardEvent("keyup", {
+        key, code, bubbles: true, cancelable: true
+    }));
+}
 
     input.addEventListener("input", function () {
         for (const character of input.value) {
@@ -32,12 +34,26 @@
         input.value = "";
     });
 
-    input.addEventListener("keydown", function (event) {
-        if (event.key === "Backspace") {
+    let sendingBackspace = false;
+
+input.addEventListener("keydown", function (event) {
+
+    if (event.key === "Backspace") {
+
+        event.preventDefault();
+        event.stopImmediatePropagation();
+
+        if (sendingBackspace) return;
+
+        sendingBackspace = true;
+
+        try {
             sendKey("Backspace", "Backspace");
-            event.preventDefault();
+        } finally {
+            sendingBackspace = false;
         }
-    });
+    }
+});
 
     document.addEventListener("pointerdown", function () {
         input.focus({ preventScroll: true });
