@@ -53,9 +53,10 @@
     let gameOver = false;
     let lastTime = 0;
     let animationId;
-
-    // Diagnóstico de rendimiento
-    let lastLog = 0;
+    // Limitar el loader reduce la competencia con el ciclo de Pygbag.
+    const FRAME_INTERVAL = 1000 / 30;
+    let lastFrameTime = 0;
+    let running = true;
 
     const gravity = 0.55;
     const jumpForce = -10.5;
@@ -290,21 +291,23 @@
     }
 
     function loop(timestamp) {
-        if (overlay.classList.contains("boot-hidden")) {
+        if (!running || overlay.classList.contains("boot-hidden")) {
+            running = false;
             cancelAnimationFrame(animationId);
             return;
         }
 
-        // Registrar una marca aproximadamente cada segundo
-        if (timestamp - lastLog >= 1000) {
-            console.log("KAngel FPS check:", timestamp);
-            lastLog = timestamp;
+        // Saltar frames para mantener el loader en 30 FPS.
+        if (timestamp - lastFrameTime < FRAME_INTERVAL) {
+            animationId = requestAnimationFrame(loop);
+            return;
         }
 
         const delta = lastTime
             ? Math.min(timestamp - lastTime, 40)
             : 16.67;
 
+        lastFrameTime = timestamp;
         lastTime = timestamp;
 
         update(delta);
