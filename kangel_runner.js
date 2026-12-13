@@ -54,6 +54,9 @@
     let lastTime = 0;
     let animationId;
 
+    // Diagnóstico de rendimiento
+    let lastLog = 0;
+
     const gravity = 0.55;
     const jumpForce = -10.5;
 
@@ -287,10 +290,15 @@
     }
 
     function loop(timestamp) {
-        console.log("KAngel frame:", timestamp);
         if (overlay.classList.contains("boot-hidden")) {
             cancelAnimationFrame(animationId);
             return;
+        }
+
+        // Registrar una marca aproximadamente cada segundo
+        if (timestamp - lastLog >= 1000) {
+            console.log("KAngel FPS check:", timestamp);
+            lastLog = timestamp;
         }
 
         const delta = lastTime
