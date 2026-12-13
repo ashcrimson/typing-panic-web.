@@ -287,6 +287,7 @@
     }
 
     function loop(timestamp) {
+        console.log("KAngel frame:", timestamp);
         if (overlay.classList.contains("boot-hidden")) {
             cancelAnimationFrame(animationId);
             return;
