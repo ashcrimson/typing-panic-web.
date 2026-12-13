@@ -69,9 +69,8 @@
         if (state.playerY >= GROUND-32) {
             state.playerY = GROUND-32; state.velocity = 0; state.jumping = false;
         }
-        state.spawn += delta; state.autoJump += delta;
+        state.spawn += delta;
         if (state.spawn > 1250) { state.obstacles.push({ x: WIDTH }); state.spawn = 0; }
-        if (state.autoJump > 1900) { jumpState(state); state.autoJump = 0; }
         for (const obstacle of state.obstacles) {
             obstacle.x -= 3 * factor;
             if (65+25-4 > obstacle.x && 65+4 < obstacle.x+15 && state.playerY+32-3 > GROUND-23) state.gameOver = true;
@@ -82,7 +81,7 @@
 
     function restartState(state) {
         state.playerY = GROUND-32; state.velocity = 0; state.jumping = false;
-        state.obstacles = []; state.score = 0; state.spawn = 0; state.autoJump = 700; state.gameOver = false;
+        state.obstacles = []; state.score = 0; state.spawn = 0; state.gameOver = false;
     }
 
     function jumpState(state) {
@@ -95,18 +94,18 @@
         else jumpState(state);
     }
 
-    const fallbackState = { playerY: GROUND-32, velocity: 0, jumping: false, obstacles: [], score: 0, spawn: 0, autoJump: 700, gameOver: false };
+    const fallbackState = { playerY: GROUND-32, velocity: 0, jumping: false, obstacles: [], score: 0, spawn: 0, gameOver: false };
     let fallbackAnimation = 0;
     let worker = null;
 
     const workerSource = `
         "use strict";
-        let ctx, state = { playerY:${GROUND-32}, velocity:0, jumping:false, obstacles:[], score:0, spawn:0, autoJump:700, gameOver:false };
+        let ctx, state = { playerY:${GROUND-32}, velocity:0, jumping:false, obstacles:[], score:0, spawn:0, gameOver:false };
         const W=${WIDTH}, G=${GROUND};
-        function restart(){state.playerY=G-32;state.velocity=0;state.jumping=false;state.obstacles=[];state.score=0;state.spawn=0;state.autoJump=700;state.gameOver=false;}
+        function restart(){state.playerY=G-32;state.velocity=0;state.jumping=false;state.obstacles=[];state.score=0;state.spawn=0;state.gameOver=false;}
         function jump(){if(state.gameOver)restart();if(!state.jumping){state.velocity=-10.5;state.jumping=true;}}
         function player(){const x=65,y=state.playerY;ctx.fillStyle="#29202e";ctx.beginPath();ctx.arc(x+13,y+9,12,0,Math.PI*2);ctx.fill();ctx.fillStyle="#ffe0df";ctx.beginPath();ctx.arc(x+13,y+10,8,0,Math.PI*2);ctx.fill();ctx.fillStyle="#ed438f";ctx.fillRect(x+9,y+9,2,3);ctx.fillRect(x+16,y+9,2,3);ctx.fillStyle="#ff355f";ctx.beginPath();ctx.arc(x+4,y+1,5,0,Math.PI*2);ctx.arc(x+22,y+1,5,0,Math.PI*2);ctx.fill();ctx.fillStyle="#ff477e";ctx.beginPath();ctx.moveTo(x+6,y+19);ctx.lineTo(x+20,y+19);ctx.lineTo(x+24,y+32);ctx.lineTo(x+2,y+32);ctx.closePath();ctx.fill();ctx.fillStyle="#fff0f5";ctx.fillRect(x+11,y+19,5,12);}
-        function frame(now){const delta=Math.min(now-last,40);last=now;if(!state.gameOver){const f=delta/16.67;state.velocity+=.55*f;state.playerY+=state.velocity*f;if(state.playerY>=G-32){state.playerY=G-32;state.velocity=0;state.jumping=false;}state.spawn+=delta;state.autoJump+=delta;if(state.spawn>1250){state.obstacles.push({x:W});state.spawn=0;}if(state.autoJump>1900){jump();state.autoJump=0;}for(const o of state.obstacles){o.x-=3*f;if(65+25-4>o.x&&65+4<o.x+15&&state.playerY+32-3>G-23)state.gameOver=true;}state.obstacles=state.obstacles.filter(o=>o.x>-20);state.score+=f*.12;}ctx.clearRect(0,0,W,${HEIGHT});ctx.strokeStyle="rgba(255,100,180,.6)";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,G);ctx.lineTo(W,G);ctx.stroke();ctx.fillStyle="#ff9dce";for(let i=0;i<12;i++)ctx.fillRect((i*57+state.score*8)%W,15+(i*19)%75,2,2);player();for(const o of state.obstacles){ctx.fillStyle="#b85bff";ctx.fillRect(o.x,G-23,15,23);ctx.fillStyle="#f5d4ff";ctx.fillRect(o.x+4,G-18,4,5);}ctx.fillStyle="#ffd4e9";ctx.font="bold 13px monospace";ctx.textAlign="right";ctx.fillText("SCORE: "+Math.floor(state.score),W-12,19);if(state.gameOver){ctx.fillStyle="rgba(12,5,15,.78)";ctx.fillRect(0,0,W,${HEIGHT});ctx.textAlign="center";ctx.fillStyle="#ff75b9";ctx.font="bold 19px monospace";ctx.fillText("GAME OVER!",W/2,62);ctx.fillStyle="#fff";ctx.font="12px monospace";ctx.fillText("TAP OR PRESS SPACE TO RETRY",W/2,85);}else if(state.score<5){ctx.textAlign="center";ctx.fillStyle="#eeb9d4";ctx.font="11px monospace";ctx.fillText("TAP OR PRESS SPACE TO JUMP!",W/2,35);}setTimeout(()=>frame(performance.now()),33);}
+        function frame(now){const delta=Math.min(now-last,40);last=now;if(!state.gameOver){const f=delta/16.67;state.velocity+=.55*f;state.playerY+=state.velocity*f;if(state.playerY>=G-32){state.playerY=G-32;state.velocity=0;state.jumping=false;}state.spawn+=delta;if(state.spawn>1250){state.obstacles.push({x:W});state.spawn=0;}for(const o of state.obstacles){o.x-=3*f;if(65+25-4>o.x&&65+4<o.x+15&&state.playerY+32-3>G-23)state.gameOver=true;}state.obstacles=state.obstacles.filter(o=>o.x>-20);state.score+=f*.12;}ctx.clearRect(0,0,W,${HEIGHT});ctx.strokeStyle="rgba(255,100,180,.6)";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,G);ctx.lineTo(W,G);ctx.stroke();ctx.fillStyle="#ff9dce";for(let i=0;i<12;i++)ctx.fillRect((i*57+state.score*8)%W,15+(i*19)%75,2,2);player();for(const o of state.obstacles){ctx.fillStyle="#b85bff";ctx.fillRect(o.x,G-23,15,23);ctx.fillStyle="#f5d4ff";ctx.fillRect(o.x+4,G-18,4,5);}ctx.fillStyle="#ffd4e9";ctx.font="bold 13px monospace";ctx.textAlign="right";ctx.fillText("SCORE: "+Math.floor(state.score),W-12,19);if(state.gameOver){ctx.fillStyle="rgba(12,5,15,.78)";ctx.fillRect(0,0,W,${HEIGHT});ctx.textAlign="center";ctx.fillStyle="#ff75b9";ctx.font="bold 19px monospace";ctx.fillText("GAME OVER!",W/2,62);ctx.fillStyle="#fff";ctx.font="12px monospace";ctx.fillText("TAP OR PRESS SPACE TO RETRY",W/2,85);}else if(state.score<5){ctx.textAlign="center";ctx.fillStyle="#eeb9d4";ctx.font="11px monospace";ctx.fillText("TAP OR PRESS SPACE TO JUMP!",W/2,35);}setTimeout(()=>frame(performance.now()),33);}
         let last=performance.now();self.onmessage=e=>{if(e.data.type==="init"){ctx=e.data.canvas.getContext("2d");frame(performance.now());}else if(e.data.type==="jump")jump();else if(e.data.type==="stop")self.close();};
     `;
 
