@@ -58,6 +58,20 @@ input.addEventListener("keydown", function (event) {
     document.addEventListener("pointerdown", function () {
         const overlay = document.getElementById("boot-overlay");
         if (overlay && !overlay.classList.contains("boot-hidden")) return;
+
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass && window.__typingPanicAudioContext) {
+            window.__typingPanicAudioContext.resume().catch(() => {});
+        }
+
         input.focus({ preventScroll: true });
     }, { passive: true });
+
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (AudioContextClass) {
+        try {
+            window.__typingPanicAudioContext = new AudioContextClass();
+            window.__typingPanicAudioContext.suspend().catch(() => {});
+        } catch (_) {}
+    }
 })();
