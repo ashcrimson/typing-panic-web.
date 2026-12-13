@@ -22,21 +22,23 @@
     canvas.setAttribute("aria-label", "KAngel runner");
 
     canvas.style.cssText = `
+        position: fixed;
+        inset: 0;
+        z-index: 0;
         display: block;
-        width: 100%;
-        height: auto;
-        aspect-ratio: 800 / 320;
-        max-height: 45vh;
-        margin: 18px auto 10px;
+        width: 100vw;
+        height: 100vh;
+        margin: 0;
         background: rgba(255, 40, 145, 0.08);
-        border-top: 1px solid rgba(255, 77, 168, 0.35);
-        border-bottom: 1px solid rgba(255, 77, 168, 0.35);
+        border: 0;
         touch-action: none;
         cursor: pointer;
     `;
 
-    panel.style.pointerEvents = "auto";
-    panel.insertBefore(canvas, footer);
+    panel.style.pointerEvents = "none";
+    panel.style.zIndex = "1";
+    canvas.style.pointerEvents = "auto";
+    overlay.insertBefore(canvas, panel);
 
     // Estado compartido del juego
     function createState() {
