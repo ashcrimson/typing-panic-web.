@@ -1,5 +1,10 @@
 (function () {
     const input = document.createElement("input");
+    input.setAttribute("autocomplete", "off");
+    input.setAttribute("autocorrect", "off");
+    input.setAttribute("autocapitalize", "off");
+    input.setAttribute("spellcheck", "false");
+    input.setAttribute("enterkeyhint", "done");
     input.type = "text";
     input.autocapitalize = "characters";
     input.autocomplete = "off";
