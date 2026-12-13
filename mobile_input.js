@@ -56,6 +56,8 @@ input.addEventListener("keydown", function (event) {
 });
 
     document.addEventListener("pointerdown", function () {
+        const overlay = document.getElementById("boot-overlay");
+        if (overlay && !overlay.classList.contains("boot-hidden")) return;
         input.focus({ preventScroll: true });
     }, { passive: true });
 })();
