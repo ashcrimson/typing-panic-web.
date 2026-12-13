@@ -297,6 +297,16 @@ html,body{width:100%;height:100%;overflow:hidden;background:#09060d!important;co
 @keyframes boot-pulse{0%,100%{opacity:.55}50%{opacity:1}}
 @media(max-width:480px){#boot-panel{padding:28px 18px 24px}.boot-kicker{letter-spacing:.2em}.boot-status-row{font-size:10px}}
 
+/* KAngel runner: CSS puro, sin Canvas ni JavaScript */
+.kangel-css-scene{position:relative;display:block;width:100%;height:145px;margin:18px auto 10px;overflow:hidden;background:rgba(255,40,145,.06);border-top:1px solid rgba(255,77,168,.25);border-bottom:1px solid rgba(255,77,168,.25);touch-action:none}
+.kangel-css-stars,.kangel-css-stars:before,.kangel-css-stars:after{position:absolute;width:3px;height:3px;background:#ff9dce;content:"";box-shadow:72px 18px #ff9dce,148px 51px #ff9dce,231px 25px #ff9dce,319px 67px #ff9dce,407px 32px #ff9dce,491px 12px #ff9dce;animation:kangel-stars 4s linear infinite}
+.kangel-css-stars{left:4px;top:15px}.kangel-css-stars:before{left:42px;top:38px;opacity:.75}.kangel-css-stars:after{left:190px;top:7px;opacity:.55}
+.kangel-css-player{position:absolute;z-index:3;left:58px;bottom:25px;width:25px;height:35px;animation:kangel-jump 2.8s ease-in-out infinite,kangel-run 180ms steps(2) infinite;transform-origin:50% 100%}
+.kangel-hair{position:absolute;left:1px;top:0;width:24px;height:22px;border-radius:50%;background:#29202e}.kangel-head{position:absolute;left:5px;top:3px;width:16px;height:16px;border-radius:50%;background:#ffe0df}.kangel-head i{position:absolute;top:7px;width:2px;height:3px;background:#ed438f}.kangel-head i:first-child{left:4px}.kangel-head i:last-child{right:4px}
+.kangel-bow{position:absolute;z-index:2;top:0;width:9px;height:9px;border-radius:50%;background:#ff355f}.kangel-bow.left{left:-1px}.kangel-bow.right{right:-1px}.kangel-dress{position:absolute;left:2px;bottom:0;width:22px;height:17px;background:#ff477e;clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}.kangel-dress:after{position:absolute;left:9px;top:0;width:5px;height:16px;background:#fff0f5;content:""}
+.kangel-css-obstacle{position:absolute;z-index:2;bottom:25px;width:15px;height:23px;background:#b85bff;box-shadow:inset 4px 5px #f5d4ff;animation:kangel-obstacle 3.6s linear infinite}.kangel-css-obstacle.one{animation-delay:-1.2s}.kangel-css-obstacle.two{animation-delay:-2.9s}.kangel-css-ground{position:absolute;right:0;bottom:24px;left:0;height:2px;background:rgba(255,100,180,.6)}.kangel-css-hint{position:absolute;top:15px;right:12px;color:#ffd4e9;font:bold 12px monospace}
+@keyframes kangel-jump{0%,17%,100%{transform:translateY(0) rotate(0)}28%{transform:translateY(-52px) rotate(-4deg)}42%{transform:translateY(-58px) rotate(4deg)}58%{transform:translateY(0) rotate(0)}}@keyframes kangel-run{0%,100%{margin-left:0}50%{margin-left:2px}}@keyframes kangel-obstacle{from{left:105%}to{left:-25px}}@keyframes kangel-stars{from{transform:translateX(0)}to{transform:translateX(-55px)}}
+
         #canvas {
     transform: translateY(-19vh) !important;
 }
@@ -352,6 +362,15 @@ height="720px"
       <span id="boot-state">LOADING</span>
     </div>
     <div id="boot-progress-track"><div id="boot-progress"></div></div>
+    <div class="kangel-css-scene" aria-label="KAngel corriendo">
+      <div class="kangel-css-stars"></div>
+      <div class="kangel-css-player" aria-hidden="true">
+        <div class="kangel-hair"></div><div class="kangel-head"><i></i><i></i></div>
+        <div class="kangel-bow left"></div><div class="kangel-bow right"></div><div class="kangel-dress"></div>
+      </div>
+      <div class="kangel-css-obstacle one"></div><div class="kangel-css-obstacle two"></div>
+      <div class="kangel-css-ground"></div><span class="kangel-css-hint">KANGEL IS RUNNING...</span>
+    </div>
     <div class="boot-footer"><span class="boot-heart">♥</span> PLEASE WAIT — THE CHAOS IS LOADING <span class="boot-heart">♥</span></div>
   </div>
 </div>
@@ -505,6 +524,5 @@ frameborder="1"
 })();
 </script>
 
-<script src="kangel_runner.js"></script>
 <script src="mobile_input.js"></script>
 </html>
