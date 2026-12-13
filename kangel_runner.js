@@ -40,23 +40,28 @@
     canvas.style.pointerEvents = "auto";
     overlay.insertBefore(canvas, panel);
 
-    // Estado compartido del juego
-    function createState() {
-        return {
-            playerY: GROUND - 64,
-            velocity: 0,
-            jumping: false,
-            obstacles: [],
-            score: 0,
-            spawn: 0,
-            gameOver: false,
-            lastTime: 0,
-            animationId: null
-        };
-    }
-
     // Motor compartido: sirve tanto para Worker como para Safari.
-    function runnerEngine(workerMode, mainCanvas) {
+    function runnerEngine(workerMode, mainCanvas, gameWidth, gameHeight, groundY) {
+        // Estas variables deben existir también dentro del Worker. No puede
+        // acceder a las constantes del documento principal.
+        const WIDTH = gameWidth || 800;
+        const HEIGHT = gameHeight || 320;
+        const GROUND = groundY || 265;
+
+        function createState() {
+            return {
+                playerY: GROUND - 64,
+                velocity: 0,
+                jumping: false,
+                obstacles: [],
+                score: 0,
+                spawn: 0,
+                gameOver: false,
+                lastTime: 0,
+                animationId: null
+            };
+        }
+
         let ctx = null;
         let state = createState();
         let running = false;
@@ -341,7 +346,7 @@
     if (canUseWorker) {
         try {
             const workerSource =
-                `(${runnerEngine.toString()})(true, null);`;
+                `(${runnerEngine.toString()})(true, null, ${WIDTH}, ${HEIGHT}, ${GROUND});`;
 
             const blob = new Blob(
                 [workerSource],
